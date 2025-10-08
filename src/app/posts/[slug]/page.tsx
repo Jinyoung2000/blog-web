@@ -31,30 +31,63 @@ export async function generateMetadata({
 export default async function PostPage({ params }: PageProps) {
   const { slug } = await params;
 
-  let post;
-  try {
-    post = await postsApi.getBySlug(slug);
-  } catch {
-    notFound();
-  }
-
-  const publishedDate = post.publishedAt
-    ? new Date(post.publishedAt).toLocaleDateString("ko-KR")
-    : new Date(post.createdAt).toLocaleDateString("ko-KR");
+  const post = await getPostOrNotFound(slug);
+  const publishedDate = formatPublishedDate(post);
 
   return (
     <article className={styles.article}>
-      <header className={styles.header}>
-        <h1 className={styles.title}>{post.title}</h1>
-        <div className={styles.meta}>
-          <time dateTime={post.publishedAt || post.createdAt}>
-            {publishedDate}
-          </time>
-          <span> · </span>
-          <span>조회수 {post.viewCount}</span>
-        </div>
-      </header>
+      <PostHeader
+        title={post.title}
+        publishedDate={publishedDate}
+        dateTime={post.publishedAt || post.createdAt}
+        viewCount={post.viewCount}
+      />
       <MDXContent content={post.content} />
     </article>
+  );
+}
+
+async function getPostOrNotFound(slug: string) {
+  try {
+    return await postsApi.getBySlug(slug);
+  } catch {
+    notFound();
+  }
+}
+
+function formatPublishedDate(post: { publishedAt?: string; createdAt: string }) {
+  const targetDate = post.publishedAt || post.createdAt;
+  return new Date(targetDate).toLocaleDateString("ko-KR");
+}
+
+interface PostHeaderProps {
+  title: string;
+  publishedDate: string;
+  dateTime: string;
+  viewCount: number;
+}
+
+function PostHeader({ title, publishedDate, dateTime, viewCount }: PostHeaderProps) {
+  return (
+    <header className={styles.header}>
+      <h1 className={styles.title}>{title}</h1>
+      <PostMeta publishedDate={publishedDate} dateTime={dateTime} viewCount={viewCount} />
+    </header>
+  );
+}
+
+interface PostMetaProps {
+  publishedDate: string;
+  dateTime: string;
+  viewCount: number;
+}
+
+function PostMeta({ publishedDate, dateTime, viewCount }: PostMetaProps) {
+  return (
+    <div className={styles.meta}>
+      <time dateTime={dateTime}>{publishedDate}</time>
+      <span> · </span>
+      <span>조회수 {viewCount}</span>
+    </div>
   );
 }
