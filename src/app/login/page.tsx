@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button, Input } from "@/shared/ui";
+import { authApi } from "@/shared/api";
 import * as styles from "./page.css";
 
 export default function LoginPage() {
@@ -18,26 +19,13 @@ export default function LoginPage() {
     setIsLoading(true);
 
     try {
-      // TODO: Nest.js API와 연동
-      const response = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
+      const data = await authApi.login({ email, password });
+      authApi.storeAuth(data);
 
-      if (!response.ok) {
-        throw new Error("로그인에 실패했습니다.");
-      }
-
-      const data = await response.json();
-
-      // JWT 토큰을 쿠키에 저장 (httpOnly는 서버에서 설정)
-      document.cookie = `auth_token=${data.token}; path=/; max-age=86400`;
-
-      // 글 작성 페이지로 이동
-      router.push("/posts/write");
+      router.push("/posts");
+      router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "로그인에 실패했습니다.");
+      setError("로그인에 실패했습니다. 이메일과 비밀번호를 확인해주세요.");
     } finally {
       setIsLoading(false);
     }
