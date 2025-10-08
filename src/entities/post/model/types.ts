@@ -15,4 +15,5 @@ export interface PostMetadata {
   date: string;
   tags: string[];
   readingTime: number;
+  category: string;
 }
