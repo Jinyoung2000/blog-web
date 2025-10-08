@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { getAllPostsMetadata } from "@/shared/lib";
+import { postsApi } from "@/shared/api";
 import { PostList } from "@/features/post-list";
+import type { PostMetadata } from "@/entities/post/model";
 import * as styles from "./page.css";
 
 export const metadata: Metadata = {
@@ -8,8 +9,25 @@ export const metadata: Metadata = {
   description: "모든 블로그 글을 확인하세요",
 };
 
-export default function PostsPage() {
-  const posts = getAllPostsMetadata();
+export default async function PostsPage() {
+  const apiPosts = await postsApi.getAll();
+
+  const posts: PostMetadata[] = apiPosts.map((post) => {
+    const readingTime = Math.ceil(post.content.length / 500);
+    const date = post.publishedAt
+      ? new Date(post.publishedAt).toLocaleDateString("ko-KR")
+      : new Date(post.createdAt).toLocaleDateString("ko-KR");
+
+    return {
+      slug: post.slug,
+      title: post.title,
+      description: post.description || "",
+      date,
+      tags: post.tags || [],
+      category: "분",
+      readingTime,
+    };
+  });
 
   return (
     <div className={styles.container}>

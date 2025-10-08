@@ -24,6 +24,13 @@ export function PostFormEditor() {
       />
 
       <Input
+        {...register("slug")}
+        type="text"
+        placeholder="URL 슬러그 (예: my-first-post)"
+        error={errors.slug?.message}
+      />
+
+      <Input
         {...register("description")}
         type="text"
         placeholder="글 요약 (한 줄 소개)"

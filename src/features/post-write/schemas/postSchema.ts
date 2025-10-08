@@ -5,6 +5,11 @@ export const postFormSchema = z.object({
     .string()
     .min(1, "제목을 입력해주세요")
     .max(100, "제목은 100자를 초과할 수 없습니다"),
+  slug: z
+    .string()
+    .min(1, "URL 슬러그를 입력해주세요")
+    .max(200, "슬러그는 200자를 초과할 수 없습니다")
+    .regex(/^[a-z0-9-]+$/, "슬러그는 영문 소문자, 숫자, 하이픈(-)만 사용 가능합니다"),
   description: z
     .string()
     .min(1, "설명을 입력해주세요")

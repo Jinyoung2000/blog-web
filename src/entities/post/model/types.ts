@@ -4,7 +4,6 @@ export interface Post {
   description: string;
   date: string;
   tags: string[];
-  category: string;
   content: string;
   readingTime: number;
 }
@@ -15,6 +14,5 @@ export interface PostMetadata {
   description: string;
   date: string;
   tags: string[];
-  category: string;
   readingTime: number;
 }
