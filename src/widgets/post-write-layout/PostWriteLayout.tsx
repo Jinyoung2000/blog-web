@@ -13,51 +13,72 @@ import { postsApi } from "@/shared/api";
 import { PostFormSidebar, PostFormEditor } from "./components";
 import * as styles from "./PostWriteLayout.css";
 
+const DEFAULT_FORM_VALUES: PostFormValues = {
+  title: "",
+  slug: "",
+  description: "",
+  category: "",
+  content: "",
+};
+
 export function PostWriteLayout() {
   const router = useRouter();
   const methods = useForm<PostFormValues>({
     resolver: zodResolver(postFormSchema),
     mode: "onChange",
-    defaultValues: {
-      title: "",
-      slug: "",
-      description: "",
-      category: "",
-      tags: [],
-      content: "",
-    },
+    defaultValues: DEFAULT_FORM_VALUES,
   });
 
   const handleFormSubmit = async (data: PostFormValues) => {
     try {
-      await postsApi.create({
-        title: data.title,
-        slug: data.slug,
-        description: data.description,
-        content: data.content,
-        tags: data.tags,
-        isPublished: true,
-      });
-
-      alert("글이 성공적으로 저장되었습니다!");
-      router.push("/posts");
+      await createPost(data);
+      navigateToPostsList();
     } catch (error) {
-      console.error("Failed to submit:", error);
-      alert("글 저장에 실패했습니다. 로그인 상태를 확인해주세요.");
+      handleSubmitError(error);
     }
+  };
+
+  const createPost = async (data: PostFormValues) => {
+    await postsApi.create({
+      title: data.title,
+      slug: data.slug,
+      description: data.description,
+      content: data.content,
+      category: data.category,
+      isPublished: true,
+    });
+  };
+
+  const navigateToPostsList = () => {
+    // TODO: Toast로 교체 필요
+    alert("글이 성공적으로 저장되었습니다!");
+    router.push("/posts");
+  };
+
+  const handleSubmitError = (error: unknown) => {
+    console.error("Failed to submit:", error);
+    // TODO: Toast로 교체 필요
+    alert("글 저장에 실패했습니다. 로그인 상태를 확인해주세요.");
   };
 
   return (
     <FormProvider {...methods}>
-      <div className={styles.container}>
-        <form
-          onSubmit={methods.handleSubmit(handleFormSubmit)}
-          className={styles.form}
-        >
-          <PostFormSidebar />
-          <PostFormEditor />
-        </form>
-      </div>
+      <PostWriteForm onSubmit={methods.handleSubmit(handleFormSubmit)} />
     </FormProvider>
+  );
+}
+
+interface PostWriteFormProps {
+  onSubmit: (e?: React.BaseSyntheticEvent) => Promise<void>;
+}
+
+function PostWriteForm({ onSubmit }: PostWriteFormProps) {
+  return (
+    <div className={styles.container}>
+      <form onSubmit={onSubmit} className={styles.form}>
+        <PostFormSidebar />
+        <PostFormEditor />
+      </form>
+    </div>
   );
 }

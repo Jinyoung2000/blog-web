@@ -6,7 +6,9 @@ export function middleware(request: NextRequest) {
     const token = request.cookies.get("auth_token")?.value;
 
     if (!token) {
-      return NextResponse.redirect(new URL("/login", request.url));
+      const loginUrl = new URL("/login", request.url);
+      loginUrl.searchParams.set("from", request.nextUrl.pathname);
+      return NextResponse.redirect(loginUrl);
     }
   }
 

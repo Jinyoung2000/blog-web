@@ -3,47 +3,57 @@ import { tokens } from "@/shared/styles";
 
 export const card = style({
   display: "block",
-  padding: tokens.spacing.lg,
+  padding: tokens.spacing.xl,
   border: `1px solid ${tokens.color.border.default}`,
-  borderRadius: tokens.borderRadius.md,
+  borderRadius: tokens.borderRadius.lg,
   textDecoration: "none",
   color: "inherit",
-  transition: tokens.transition.base,
+  backgroundColor: tokens.color.background.secondary,
+  transition: `all ${tokens.transition.base}`,
+  position: "relative",
   ":hover": {
     borderColor: tokens.color.border.hover,
-    boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+    backgroundColor: tokens.color.background.tertiary,
   },
 });
 
 export const cardTitle = style({
-  margin: `0 0 ${tokens.spacing.sm} 0`,
+  margin: `0 0 ${tokens.spacing.md} 0`,
   fontSize: tokens.fontSize["2xl"],
-  fontWeight: tokens.fontWeight.semibold,
+  fontWeight: tokens.fontWeight.bold,
+  color: tokens.color.text.primary,
+  lineHeight: 1.3,
 });
 
 export const cardDescription = style({
-  margin: `0 0 ${tokens.spacing.md} 0`,
+  margin: `0 0 ${tokens.spacing.lg} 0`,
   color: tokens.color.text.secondary,
+  fontSize: tokens.fontSize.base,
+  lineHeight: 1.6,
+});
+
+export const cardHeader = style({
+  marginBottom: tokens.spacing.sm,
+});
+
+export const category = style({
+  fontSize: tokens.fontSize.xs,
+  fontWeight: tokens.fontWeight.bold,
+  color: tokens.color.text.primary,
+  padding: `${tokens.spacing.xs} ${tokens.spacing.md}`,
+  backgroundColor: tokens.color.accent,
+  borderRadius: tokens.borderRadius.sm,
+  border: `1px solid ${tokens.color.border.hover}`,
+  display: "inline-block",
+  textTransform: "uppercase",
+  letterSpacing: "0.5px",
 });
 
 export const meta = style({
   display: "flex",
   alignItems: "center",
-  fontSize: tokens.fontSize.sm,
-  color: tokens.color.text.secondary,
-  marginBottom: tokens.spacing.md,
-});
-
-export const tags = style({
-  display: "flex",
   gap: tokens.spacing.sm,
-  flexWrap: "wrap",
-});
-
-export const tag = style({
   fontSize: tokens.fontSize.sm,
-  color: tokens.color.primary,
-  padding: `${tokens.spacing.xs} ${tokens.spacing.sm}`,
-  backgroundColor: "#eff6ff",
-  borderRadius: tokens.borderRadius.sm,
+  color: tokens.color.text.tertiary,
+  fontWeight: tokens.fontWeight.medium,
 });

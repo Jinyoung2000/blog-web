@@ -11,6 +11,7 @@ export interface Post {
   description?: string;
   content: string;
   thumbnail?: string;
+  category?: string;
   isPublished: boolean;
   publishedAt?: string;
   viewCount: number;
@@ -37,6 +38,7 @@ export interface CreatePostRequest {
   description?: string;
   content: string;
   thumbnail?: string;
+  category?: string;
   isPublished?: boolean;
   tags?: string[];
 }
@@ -47,6 +49,7 @@ export interface UpdatePostRequest {
   description?: string;
   content?: string;
   thumbnail?: string;
+  category?: string;
   isPublished?: boolean;
   tags?: string[];
 }

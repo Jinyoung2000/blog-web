@@ -53,15 +53,6 @@ export default async function PostPage({ params }: PageProps) {
           <span> · </span>
           <span>조회수 {post.viewCount}</span>
         </div>
-        {post.tags && post.tags.length > 0 && (
-          <div className={styles.tags}>
-            {post.tags.map((tag) => (
-              <span key={tag} className={styles.tag}>
-                #{tag}
-              </span>
-            ))}
-          </div>
-        )}
       </header>
       <MDXContent content={post.content} />
     </article>

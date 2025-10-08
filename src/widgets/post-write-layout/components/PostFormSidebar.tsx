@@ -1,6 +1,6 @@
 import { useFormContext, Controller } from "react-hook-form";
-import { CategorySelector, TagSelector } from "@/features/post-write/components";
-import { CATEGORIES, COMMON_TAGS } from "@/features/post-write/constants";
+import { CategorySelector } from "@/features/post-write/components";
+import { CATEGORIES } from "@/features/post-write/constants";
 import { PostFormValues } from "@/features/post-write/schemas/postSchema";
 import { Button } from "@/shared/ui";
 import * as styles from "../PostWriteLayout.css";
@@ -26,23 +26,6 @@ export function PostFormSidebar() {
             />
             {errors.category && (
               <p className={styles.error}>{errors.category.message}</p>
-            )}
-          </div>
-        )}
-      />
-
-      <Controller
-        name="tags"
-        control={control}
-        render={({ field }) => (
-          <div>
-            <TagSelector
-              selectedTags={field.value}
-              availableTags={COMMON_TAGS}
-              onChange={field.onChange}
-            />
-            {errors.tags && (
-              <p className={styles.error}>{errors.tags.message}</p>
             )}
           </div>
         )}
